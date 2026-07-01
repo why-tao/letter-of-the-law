@@ -1,87 +1,107 @@
 """
-    字典是Python中一种常用的数据类型，用于表示一组键值对（key-value pair）。字典是可变的(mutable)，可以动态添加和删除键值对。
-
-    字典的特点
-        无序性：字典中的键值对没有固定的顺序。
-        唯一性：字典中的键是唯一的，不会重复。
-        可变性：字典中的值是可变的，可以通过键来修改对应的值。
-
-        字典的键必须是hashable的，即不可变类型，例如数字（int、float、bool）、字符串、元组等。列表和字典是不可hashable的，不能作为字典的键。
-
     字典的创建
-        使用大括号({})或dict()函数来创建字典，键值对之间用逗号分隔。
-        例如：
-            d = {'name': 'Alice', 'age': 30}
-            d = dict(name='Alice', age=30)
+        d = {'name': 'Alice', 'age': 30}
+        
+        # 使用dict()函数创建字典
+        d = dict(name='Alice', age=30)
+
+        # 通过Python内置函数zip()将两个列表组合成一个字典
+        d = dict(zip('ABCDE','12345'))
+        d = dict(zip('ABCDE', range(1, 10)))
+        
+        # 用字典生成式语法创建字典
+        d = {x: x ** 3 for x in range(1, 6)}
+
         注意：创建空字典时，必须使用dict()函数，不能使用{}，因为{}表示空集合。
 
-    字典的基本操作
-        1. 添加或修改键值对
-            使用赋值语句添加或修改键值对。
-            d = {'name': 'Alice', 'age': 30}
-            d['age'] = 31
-            d['gender'] = 'female'
-        2. 删除键值对
-            使用del语句删除指定键值对。
-            d = {'name': 'Alice', 'age': 30}
-            del d['age']
-        3. 清空字典
-            使用clear()方法清空字典。
-            d = {'name': 'Alice', 'age': 30}
-            d.clear()
-        4. 复制字典
-            使用copy()方法复制字典。
-            d = {'name': 'Alice', 'age': 30}
-            d1 = d.copy()
-        5. 字典运算
-            字典支持运算，例如合并、比较等。
-            d1 = {'name': 'Alice', 'age': 30}
-            d2 = {'gender': 'female'}
-            d1.update(d2)
+    len(): 返回字典中键值对的数量。
 
-    字典的常用方法
-        1. 判断键是否在字典中
-            使用in和not in运算符判断键是否在字典中。
-            d = {'name': 'Alice', 'age': 30}
-            print('name' in d)  # True
-            print('gender' not in d)  # True
-        2. 获取字典的长度
-            使用len()函数获取字典的长度。
-            d = {'name': 'Alice', 'age': 30}
-            print(len(d))  # 2
-        3. 遍历字典
-            使用for - in语句遍历字典的键或值。
-            d = {'name': 'Alice', 'age': 30}
-            for key in d:
-                print(key, d[key])
-        4. 字典的数学运算
-            字典不支持数学运算，但可以通过values()方法获取所有值并进行运算。
-            d = {'a': 1, 'b': 2, 'c': 3}
-            print(sum(d.values()))  # 6
-            print(max(d.values()))  # 3
-            print(min(d.values()))  # 1
-    字典的应用场景
-        1. 计数
-            使用字典可以方便地统计元素出现的次数。
-            lst = ['apple', 'banana', 'apple', 'orange']
-            d = {}
-            for fruit in lst:
-                d[fruit] = d.get(fruit, 0) + 1
-            print(d)  # {'apple': 2, 'banana': 1, 'orange': 1}
-        2. 分组
-            使用字典可以方便地将元素分组。
-            lst = [('apple', 1), ('banana', 2), ('apple', 3)]
-            d = {}
-            for fruit, value in lst:
-                d.setdefault(fruit, []).append(value)
-            print(d)  # {'apple': [1, 3], 'banana': [2]}
-        3. 关系映射
-            使用字典可以方便地表示对象之间的关系。
-            d = {'Alice': 'Bob', 'Bob': 'Charlie', 'Charlie': 'David'}
-            print(d['Alice'])  # Bob
-            print(d.get('Eve', 'Unknown'))  # Unknown
+    字典的运算
+        字典中的键必须是不可变类型（如字符串、数字、元组），而值可以是任意类型。
+        字典的键是唯一的，如果重复，后面的值会覆盖前面的值。
+        字典的值可以是任意类型，包括另一个字典。
 
-    不可变字典：MappingProxyType。
-        dict跟MappingProxyType的区别如同list和tuple，MappingProxyType是不可变的，不能添加或删除键值对。MappingProxyType可以作为字典的键或集合的元素，而dict不能。
-        MappingProxyType除了不能添加和删除键值对，其他方面更dict一样。
+    dict.get("key", default=None)
+        通过 key 来获取对应的值，如果不存在该 key，则默认返回None
+    dict.keys()
+        返回字典中所有的键
+    dict.values()
+        返回字典中所有的值
+    dict.items()
+        返回字典中所有的键值对
+    
+    dict1.update(dict2)     Python 3.9+中可以使用：dict1 |= dict2
+        将dict2中的键值对更新到dict1中，如果有重复的键，则会覆盖dict1中的值。
+
+    dict.pop(key)
+        删除指定键及其对应的值，并返回被删除的值。如果键不存在，则引发KeyError。
+
+    dict.popitem()
+        随机删除一个键值对，并返回该键值对组成的二元组。如果字典为空，则引发KeyError。
+
+    dict.clear()
+        清空字典
+
+    del dict[key]
+        删除指定键及其对应的值。如果键不存在，则引发KeyError。
 """
+person = {'name': '王大锤', 'age': 55, 'height': 168, 'weight': 60, 'addr': '成都市武侯区科华北路62号1栋101'}
+
+# 索引运算
+# person['age'] = 25
+# person['height'] = 178
+# person['tel'] = '13122334455'
+# person['signature'] = '你的男朋友是一个盖世垃圾，他会踏着五彩祥云去迎娶你的闺蜜'
+# print(person)
+
+# print(person['tel'])
+# print(person.get('signature'))
+# print(person.get('email', '没有找到email'))  # 如果键不存在，返回默认值
+# print(person.get("address"))
+
+
+# for key, value in person.items():
+#     print(f'{key}:\t{value}')
+
+person1 = {'age': 24, 'height': 178, 'weight': 60, 'addr': '成都市武侯区科华北路62号1栋101', 'signature': '你的男朋友是一个盖世垃圾，他会踏着五彩祥云去迎娶你的闺蜜'}
+
+# person.update(person1)  # 更新字典
+# person |= person1       # 更新字典,Python 3.9+
+# print(person)
+
+# print(person1.pop('signature'))  # 删除指定键值对，并返回该键值对的值
+# print(person1)
+
+# print(person.popitem())  # 随机删除一个键值对，并返回该键值对组成的二元组
+# print(person)
+
+# person.clear()  # 清空字典
+# print(person)
+
+# print(person.popitem())  # 随机删除一个键值对，并返回该键值对组成的二元组，字典为空，则引发KeyError
+# print(person)
+
+# del person['addr']  # 删除指定键值对
+# print(person)
+
+# sentence = input("请输入一段话：")
+# Man is distinguished, not only by his reason, but by this singular passion from other animals, which is a lust of the mind, that by a perseverance of delight in the continued and indefatigable generation of knowledge, exceeds the short vehemence of any carnal pleasure.
+# counter = {}
+# for char in sentence:
+#     if "A" <= char <= "Z" or "a" <= char <= "z":
+#         counter[char] = counter.get(char, 0) + 1
+# sorted_keys = sorted(counter, key=counter.get, reverse=True)
+# for key in sorted_keys:
+#     print(f'{key} 出现了 {counter[key]} 次')
+
+stocks = {
+    'AAPL': 191.88,
+    'GOOG': 1186.96,
+    'IBM': 149.24,
+    'ORCL': 48.44,
+    'ACN': 166.89,
+    'FB': 208.09,
+    'SYMC': 21.29
+}
+stocks2 = {key: value for key, value in stocks.items() if value > 100}
+print(stocks2)
