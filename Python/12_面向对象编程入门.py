@@ -147,7 +147,7 @@ class Point:
     
 p1 = Point(3, 5)
 p2 = Point(6, 9)
-print(p1)   # 调用对像的__str__方法
+print(p1)   # 调用对象的__str__方法：直接打印对象 print(obj) 或使用str(obj) 转换时，Python会自动调用该方法。必须返回一个字符串。 
 print(p2)
 print(p1.distance_to(p2))
 
