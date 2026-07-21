@@ -12,4 +12,32 @@
         O(n^3)-立方时间复杂度-Floyd算法/矩阵乘法运算
         几何级数时间复杂度-汉诺塔
         阶乘时间复杂度-旅行经销商问题-NPC
-""" 
+"""
+# 排序算法（选择、冒泡和归并）和查找算法（顺序和折半）
+
+def select_sort(items, comp=lambda x, y: x < y):
+    """简单选择排序"""
+    items = items[:]
+    for i in range(len(items) - 1):
+        min_index = i
+        for j in range(i + 1, len(items)):
+            if comp(items[j], items[min_index]):
+                min_index = j
+        items[i], items[min_index] = items[min_index], items[i]
+    return items
+
+print(select_sort([3, 1, 2, 4, 8, 7, 9]))
+
+def dubble_sort(items, comp=lambda x, y: x < y):
+    """冒泡排序"""
+    items = items[:]
+    for i in range(len(items) -1):
+        swapped = False
+        for j in range(len(items) - 1):
+            if comp(items[j], items[j + 1]):
+                items[j], items[j + 1] = items[j + 1], items[j]
+                swapped = True
+        if not swapped:
+            break
+    return items
+

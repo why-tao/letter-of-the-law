@@ -140,27 +140,27 @@ class Account:
             self.balance = new_balance
             self.condition.notify_all()
 
-    def add_money(account):
-        while True:
-            money = randint(5, 10)
-            account.withdraw(money)
-            print(threading.current_thread().name, ':', money, '====>', account.balance)
-            sleep(0.5)
+def add_money(account):
+    while True:
+        money = randint(5, 10)
+        account.withdraw(money)
+        print(threading.current_thread().name, ':', money, '====>', account.balance)
+        sleep(0.5)
+
+def sub_money(account):
+    while True:
+        money = randint(10, 30)
+        account.withdraw(money)
+        print(threading.current_thread().name, ':', money, '<====', account.balance)
+        sleep(1)
     
-    def sub_money(account):
-        while True:
-            money = randint(10, 30)
-            account.withdraw(money)
-            print(threading.current_thread().name, ':', money, '<====', account.balance)
-            sleep(1)
-    
-    def main():
-        account = Account()
-        with ThreadPoolExecutor(max_workers=15) as pool:
-            for i in range(5):
-                pool.submit(add_money, account)
-            for i in range(10):
-                pool.submit(sub_money, account)
+def main():
+    account = Account()
+    with ThreadPoolExecutor(max_workers=15) as pool:
+        for i in range(5):
+            pool.submit(add_money, account)
+        for i in range(10):
+            pool.submit(sub_money, account)
 
 if __name__ == '__main__':
     main()
