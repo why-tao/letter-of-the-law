@@ -3,11 +3,14 @@
 ## PR冲突解决（同步源项目）
 
 > [!NOTE] 说明
-> 查看上游分支关系`git branch -vv`
-> 
-> - 如果有方括号[]，就说明已经建立了上游分支关系
+>
 > - 否则需要添加原主仓为上游：`git remote add upstream 原主仓的Git地址`
-> - 查看所有远程：`git remote -v`
+> - 验证是否添加成功：`git remote -v`，列出当前仓库配置的所有远程仓库名和地址。
+> 查看分支与远程的同步状态：`git branch -vv`
+> 如果添加时提示“已存在”但用了错误的地址,可以先删除再重新添加：
+> 
+> 1. `git remote remove upstream`
+> 2. `git remote add upstream 原主仓的Git地址`
 
 1. 拉取主仓最新代码
    `git fetch upstream`
@@ -21,6 +24,44 @@
 6. 如果在拉取主仓最新代码前有修改，如果没有add，上一步push不会将修改的内容push上去，之后将之后主仓的内容push上去
 7. 拉回来对齐，确保一致性
     `git pull origin master`
+
+---
+
+## 同步主仓更新到私仓和本地
+
+```bash
+# 1. 抓取主仓所有最新提交（不会自动合并）
+git fetch upstream
+# 2. 确保当前在 master 分支
+git checkout master
+# 3. 将本地 master 变基到主仓 master，保持提交历史线性
+git rebase upstream/master
+# 4. 将已同步的本地 master 推送到你的私仓
+git push origin master
+```
+
+如果第 4 步报错（通常因为私仓 master 与本地历史不一致），使用**强制推送**：
+
+```bash
+git push --force-with-lease origin master
+```
+
+> [!NOTE] 说明
+> `--force-with-lease` 更安全，可防止覆盖他人新推送的提交。
+
+### 对功能分支的影响
+
+如果本地还有基于旧 master 创建的功能分支（如 `feature/my-change`），需要将其变基到最新 master：
+
+```bash
+git checkout feature/my-change
+git rebase master
+# 若有冲突，按常规方法解决后 git add + git rebase --continue
+# 完成后
+git push --force-with-lease origin feature/my-change
+```
+
+---
 
 ## 单独回退PR的某个提交中对某个文件的修改
 
