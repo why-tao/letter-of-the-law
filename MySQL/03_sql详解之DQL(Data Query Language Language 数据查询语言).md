@@ -252,9 +252,9 @@ SELECT stu_name
 SELECT stu_name
   FROM tb_student
  WHERE stu_id in (SELECT stu_id
-				    FROM tb_record
-				   GROUP BY stu_id
-				  HAVING COUNT(*) > 2);
+            FROM tb_record
+           GROUP BY stu_id
+          HAVING COUNT(*) > 2);
 
 -- 查询学生的姓名、生日和所在学院名称(表连接)
 SELECT stu_name,
@@ -293,9 +293,9 @@ SELECT stu_name,
        score
   FROM tb_student 
        INNER JOIN tb_record
-	       ON tb_student.stu_id = tb_record.stu_id
-	   INNER JOIN tb_course
-	       ON tb_course.cou_id = tb_record.cou_id
+         ON tb_student.stu_id = tb_record.stu_id
+       INNER JOIN tb_course
+         ON tb_course.cou_id = tb_record.cou_id
  WHERE score is not null;
  
 SELECT stu_name,
@@ -363,11 +363,11 @@ SELECT stu_name,
 SELECT stu_name AS 姓名,
        COALESCE(total, 0) AS 选课数量
   FROM tb_student AS t1
-	   LEFT JOIN (SELECT stu_id,
-			             COUNT(*) AS total
-		            FROM tb_record
-				   GROUP BY stu_id) AS t2
-	       ON t1.stu_id = t2.stu_id;
+     LEFT JOIN (SELECT stu_id,
+                   COUNT(*) AS total
+                FROM tb_record
+          GROUP BY stu_id) AS t2
+          ON t1.stu_id = t2.stu_id;
 
 ```
 
