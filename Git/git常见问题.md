@@ -18,12 +18,52 @@
     `git checkout master`
 3. 把主仓的 master 分支合并到本地（第二步切换到的分支）
     `git merge upstream/master`
-4. 有冲突解决冲突
-5. 把合并到本地后的内容推送到私仓（此处不需要add、commit；至此，相当于点击了 **同步源项目**）
+4. 有冲突解决冲突（如果本地已有需求，需要先commit，不然git merge会失败）
+5. 把合并到本地后的内容推送到私仓
    `git push origin master`
 6. 如果在拉取主仓最新代码前有修改，如果没有add，上一步push不会将修改的内容push上去，之后将之后主仓的内容push上去
 7. 拉回来对齐，确保一致性
     `git pull origin master`
+
+---
+
+## 合并commit
+
+1. 同步主仓最新代码（可选但推荐）：`git fetch upstream`
+2. 开始交互式 rebase：`git rebase -i upstream/develop`
+   
+   - 如果目标分支是develop，如果不确定PR的目标分支是什么，可以`git branch -vv`查看
+   - 想指定合并最近 `N` 个提交，可以用 `git rebase -i HEAD~3`（3 为提交数量）
+
+3. 编辑 rebase 任务列表
+   
+   - 执行命令后，会打开一个文本编辑器，内容类似：
+
+    ```text
+    pick abc1234 第一个 commit 说明
+    pick def5678 第二个 commit 说明
+    pick ghi9012 第三个 commit 说明（新增的）
+    ```
+
+     - 将第二个、第三个 `pick` 改为 `squash`（或简写`s`）
+    
+    ```text
+    pick abc1234 第一个 commit 说明
+    squash def5678 第二个 commit 说明
+    squash ghi9012 第三个 commit 说明（新增的）
+    ```
+
+    `squash`表示将该提交合并到前一个提交中，并合并提交信息
+
+4. 如果有类似 `(develop|REBASE 1/4)` 的提示，需要解决冲突后执行 `git rebase --continue`
+5. 编辑合并后的提示信息
+
+    - 删除不需要的说明行
+    - 保留或重写一行作为最终提交信息
+
+6. 确认rebase完成：`git log --oneline`。现在应该只能看到一个合并后的 commit。
+7. 强制推送更新PR：`git push --force-with-lease origin feature/my-change`（因为rebase改写了提交历史，必须强制推送。`--force-with-lease`更安全）
+8. 如果出错想恢复：`git’ rebase --abort`
 
 ---
 
