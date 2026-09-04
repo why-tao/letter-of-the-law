@@ -18,6 +18,7 @@
     `git checkout master`
 3. 把主仓的 master 分支合并到本地（第二步切换到的分支）
     `git merge upstream/master`
+    如果想要合并commit，此处也可以使用 `rebase -i`，详情参见[合并commit](#合并commit)
 4. 有冲突解决冲突（如果本地已有需求，需要先commit，不然git merge会失败）
 5. 把合并到本地后的内容推送到私仓
    `git push origin master`
@@ -29,8 +30,8 @@
 
 ## 合并commit
 
-1. 同步主仓最新代码（可选但推荐）：`git fetch upstream`
-2. 开始交互式 rebase：`git rebase -i upstream/develop`
+1. 同步主仓最新代码（可选但推荐，不涉及远程不需要fetch，涉及远程需要fetch）：`git fetch upstream`
+2. 开始交互式 rebase，将本地提交变基到远程更新：`git rebase -i upstream/develop`
    
    - 如果目标分支是develop，如果不确定PR的目标分支是什么，可以`git branch -vv`查看
    - 想指定合并最近 `N` 个提交，可以用 `git rebase -i HEAD~3`（3 为提交数量）
@@ -61,15 +62,21 @@
     - 删除不需要的说明行
     - 保留或重写一行作为最终提交信息
 
-6. 确认rebase完成：`git log --oneline`。现在应该只能看到一个合并后的 commit。
-7. 强制推送更新PR：`git push --force-with-lease origin feature/my-change`（因为rebase改写了提交历史，必须强制推送。`--force-with-lease`更安全）
-8. 如果出错想恢复：`git’ rebase --abort`
+6. 如果有多个rebase，处理完冲突后需要执行：`git rebase --continue`
+7. 确认rebase完成：`git log --oneline`。现在应该只能看到一个合并后的 commit。
+8. 强制推送更新PR：`git push --force-with-lease origin feature/my-change`（因为rebase改写了提交历史，必须强制推送。`--force-with-lease`更安全）
+9. 如果出错想恢复：`git rebase --abort`
 
 ---
 
 ## 同步主仓更新到私仓和本地
 
 ```bash
+# （可选）0. 检查本地 master 分支落后主仓 master 的提交数量
+git rev-list --count HEAD..upstream/master
+# （可选）0. 查看落后主仓的提交列表
+git log --oneline HEAD..upstream/master
+
 # 1. 抓取主仓所有最新提交（不会自动合并）
 git fetch upstream
 # 2. 确保当前在 master 分支
