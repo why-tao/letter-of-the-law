@@ -1,5 +1,7 @@
 # Git 常见问题
 
+`git commit --amend`：合并到前一个commit，不加 `-m` 表示延续之前的说明。
+
 ## PR冲突解决（同步源项目）
 
 > [!NOTE] 说明
@@ -106,6 +108,29 @@ git rebase master
 # 若有冲突，按常规方法解决后 git add + git rebase --continue
 # 完成后
 git push --force-with-lease origin feature/my-change
+```
+
+---
+
+## 新建远程分支并切换
+
+`clone` 时只会下载默认分支，不会下载所有分支，其他远程分支需要手动`checkout`拉倒本地。
+
+```bash
+# 1. 查看所有分支（本地+远程）
+git branch -a
+# 2.拉取最新远程仓库内容，减少冲突产生
+git getch origin
+# 3. 拉取并切换到对应分支，此处已openEuler-24.03-LTS-SP4为例
+git checkout -b openEuler-24.03-LTS-SP4 origin/openEuler-24.03-LTS-SP4
+    # -b 是新建本地分支，才能正常改代码、提交、推送，不加 -b 会进入分离头指针，不能正常提交开发
+    # openEuler-24.03-LTS-SP4：新本地分支的名称
+    # origin/openEuler-24.03-LTS-SP4：远程跟踪分支，代表远程仓库 origin 上的
+# 4. 如果 checkout 前没有执行 get fetch，可以拉取后执行
+git fetch origin
+git merge origin/openEuler-24.03-LTS-SP4
+# 5. 如果本地已经关联了上游，可以直接用 git pull，等价于 fetch + merge
+git pull 
 ```
 
 ---
