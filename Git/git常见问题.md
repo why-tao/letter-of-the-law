@@ -1,6 +1,6 @@
 # Git 常见问题
 
-`git commit --amend`：合并到前一个commit，不加 `-m` 表示延续之前的说明。
+`git commit --amend --no-edit`：合并到前一个commit，不加 `-m` 表示延续之前的说明，加`--no-edit`表示跳过对说明的编辑。
 
 ## PR冲突解决（同步源项目）
 
@@ -21,7 +21,7 @@
 3. 把主仓的 master 分支合并到本地（第二步切换到的分支）
     `git merge upstream/master`
     如果想要合并commit，此处也可以使用 `rebase -i`，详情参见[合并commit](#合并commit)
-4. 有冲突解决冲突（如果本地已有需求，需要先commit，不然git merge会失败）
+4. 有冲突解决冲突（如果本地已有需求，需要先commit，不然git merge会失败）,解决后如果有（`master/MERGING`）就执行`git merge --continue`继续解决冲突。
 5. 把合并到本地后的内容推送到私仓
    `git push origin master`
 6. 如果在拉取主仓最新代码前有修改，如果没有add，上一步push不会将修改的内容push上去，之后将之后主仓的内容push上去
@@ -83,7 +83,8 @@ git log --oneline HEAD..upstream/master
 git fetch upstream
 # 2. 确保当前在 master 分支
 git checkout master
-# 3. 将本地 master 变基到主仓 master，保持提交历史线性
+# 3. 将本地 master 变基到主仓 master，保持提交历史线性 
+#    git merge 也可以？
 git rebase upstream/master
 # 4. 将已同步的本地 master 推送到你的私仓
 git push origin master
