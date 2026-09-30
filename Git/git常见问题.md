@@ -90,7 +90,7 @@ git rebase upstream/master
 git push origin master
 ```
 
-如果第 4 步报错（通常因为私仓 master 与本地历史不一致），使用**强制推送**：
+如果第 4 步报错（通常因为私仓 master 与本地历史不一致），使用 **强制推送**：
 
 ```bash
 git push --force-with-lease origin master
