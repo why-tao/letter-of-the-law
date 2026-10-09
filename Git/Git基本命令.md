@@ -167,12 +167,112 @@ Untracked files:
 
 ## 分支管理
 
-### git branch
+### 查看分支
 
-### git checkout & git branch -d
+- 查看**本地**工程的所有git分支名称，执行 `git branch`
+- 如果要查看**远端**服务器上拥有哪些分支，执行 `git branch -r` 即可，返回的分支名带 origin 前缀，表示在远端
+- 如果想要查看**远端**服务器和**本地**工程所有的分支，执行 `git branch -a` 即可
+
+### 新建分支
+
+**git branch 和 git branch -b 的异同**
+
+- 相同点：git branch 和 bit branch -b 都用于新建分支（默认基于当前分支节点创建）
+- 不同点：
+  - git branch 新建分支后并不会切换到新分支
+  - git branch -b 新建分支后会自动切换到新分支
+
+**常用的新建分支命令格式**
+
+- `git branch new_branch_name`
+- `git branch -b new_branch_name`
+- `git checkout -b new_branch_name`，也可用于新建并切换分支
+
+### 删除分支
+
+#### 删除本地分支
+
+`git branch -d` 和 `git branch -D` 都可以用来删除本地分支，后者 **大写表示强制删除**。
+
+有时当事分支中包含了未合并的改动，或者当事分支是当前所在分支，则 `-d` 无法删除，需要使用 `-D` 强制删除。
+
+**常用的删除分支命令格式**
+
+- `git branch -d branch_name`
+- `git branch -D branch_name`
+
+#### 删除远程分支
+
+删除服务器上的远程分支可以使用 `git branch -d -r branch_name`，其中 `branch_name` 为本地分支名。删除后还要推送到服务器上才行，即 `git push origin : branch_name`
+
+### 切换分支
+
+`git checkout`：用来切换分支，比较官方的叫法是“检出”
+
+有时当前分支工作区存在修改而未提交的文件，与目的分支上的内容冲突，会导致 `checkout` 切换失败，这时可以使用 `git checkout -f` 进行 **强制切换**。
+
+**常用的切换分支命令格式**：`git checkout branch_name`
+
+`git checkout` 对象可以是分时，也可以是某个提交节点或者节点下的某个文件。
 
 ### git pull
 
-## 分支合并 - git merge & git rebase
+从远端服务器中获取某个分支的更新，再与本地指定的分支进行自动合并。
 
-## 撤销操作（强制回退到历史节点） - git reset & git checkout
+**常用的切换分支命令格式**：`git pull origin remote_branch:local_branch`
+
+如果远程指定的分支与本地指定的分支相同，则可直接执行：`git pull origin remote_branch`
+
+### git fetch
+
+从远端服务器中获取某个分支的更新到本地仓库。
+
+> [!NOTE] 注意
+> 与 **git pull** 不同，`git fetch` 在获取更新后，并不会进行合并（`git merge`）操作，给用户一个操作空间，确认 `git fetch` 内容符合预期后，再决定是否手动合并节点。
+
+**常用的获取远端分支更新命令格式**：`git fetch origin remote_branch:local_branch`
+
+如果远端指定的分支与本地指定的分支相同，则可以直接执行 `git fetch origin remote_branch`
+
+## 分支合并
+
+### git merge
+
+从指定的分支（节点）合并到当前分支的操作。
+
+git会将指定的分支与当前分支进行比较，找出二者最近的一个共同节点base，之后将指定分支在base之后分离的节点合并到当前分支上。分支合并，实际上是分支间差异提交节点的合并。
+
+**常用的切换分支命令格式**：`git merge branch_name`
+
+### git rebase
+
+用于合并目标分支内容到当前分支。
+
+git rebase 这条命令用于分支合并，git merge 也是用于合并。如果你要将其他分支的提交节点合并到当前分支，那么git rebase 和 git merge 都可以达到目的。
+
+**常用的合并命令格式**：git rebase branch_name
+
+git rebase、git merge 背后的实现机制和对合并后节点造成的影响有很大差异，有各自的风险存在。
+
+
+## 撤销操作（强制回退到历史节点）
+
+### git reset
+
+用于撤销当前工作区中的某些 git add / commit 操作，可将工作区内容回退到历史提交节点。
+
+**常用的工作区回退命令格式**：`git reset commit_id`
+
+> [!NOTE] 说明
+> `git reset --mixed/hard/soft` 的三种参数模式设计概念较多，请自行学习。
+
+### git checkout
+
+`git checkout .`：用于回退本地所有修改而未提交的文件内容。
+
+> [!WARNING] 须知
+> `git checkout .`是条有风险的命令，因为它会取消本地工作区的修改（相对于暂存区），用暂存区的所有文件直接覆盖本地文件，达到回退内容的目的。但它不给用户确认机会，所以**谨慎使用**。
+
+**常用的切换分支命令格式**：`git checkout .`
+
+如果仅仅想回退某个文件的未提交改动，可以使用 `git checkout -filename` 来达到目的；如果想将工具区回退（检出）到某个提交版本，可以使用 `git checkout commit_id`。
