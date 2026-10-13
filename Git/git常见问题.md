@@ -2,7 +2,7 @@
 
 `git commit --amend --no-edit`：合并到前一个commit，不加 `-m` 表示延续之前的说明，加`--no-edit`表示跳过对说明的编辑。
 
-## PR冲突解决（同步源项目）
+## PR冲突解决（同步源项目） 
 
 > [!NOTE] 说明
 >
