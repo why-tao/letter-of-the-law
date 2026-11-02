@@ -254,7 +254,6 @@ git rebase 这条命令用于分支合并，git merge 也是用于合并。如�
 
 git rebase、git merge 背后的实现机制和对合并后节点造成的影响有很大差异，有各自的风险存在。
 
-
 ## 撤销操作（强制回退到历史节点）
 
 ### git reset
