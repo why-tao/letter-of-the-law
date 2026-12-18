@@ -20,11 +20,11 @@
     `git checkout master`
 3. 把主仓的 master 分支合并到本地（第二步切换到的分支）
     `git merge upstream/master`
-    如果想要合并commit，此处也可以使用 `rebase -i`，详情参见[合并commit](#合并commit)
+    如果想要合并commit，此处也可以使用 `git rebase -i upstream/master`，详情参见[合并commit](#合并commit)
 4. 有冲突解决冲突（如果本地已有需求，需要先commit，不然git merge会失败）,解决后如果有（`master/MERGING`）就执行`git merge --continue`继续解决冲突。
 5. 把合并到本地后的内容推送到私仓
    `git push origin master`
-6. 如果在拉取主仓最新代码前有修改，如果没有add，上一步push不会将修改的内容push上去，之后将之后主仓的内容push上去
+6. **如果**在拉**取主仓****新代码前**最有修改，如果没有add，上一步push不会将修改的内容push上去，之后将之后主仓的内容push上去
 7. 拉回来对齐，确保一致性
     `git pull origin master`
 
@@ -33,10 +33,10 @@
 ## 合并commit
 
 1. 同步主仓最新代码（可选但推荐，不涉及远程不需要fetch，涉及远程需要fetch）：`git fetch upstream`
-2. 开始交互式 rebase，将本地提交变基到远程更新：`git rebase -i upstream/develop`
+2. 开始交互式 rebase，将本地提交变基到远程更新：**`git rebase -i upstream/develop`**（优先用这个，不急着用HEAD~N）
    
    - 如果目标分支是develop，如果不确定PR的目标分支是什么，可以`git branch -vv`查看
-   - 想指定合并最近 `N` 个提交，可以用 `git rebase -i HEAD~3`（3 为提交数量）
+   - 想指定合并最近 `N` 个提交，可以用 `git rebase -i HEAD~3`（3 为提交数量，注意自己commit的个数，**多了会带入别人commit到自己的PR中**）
 
 3. 编辑 rebase 任务列表
    
@@ -83,11 +83,10 @@ git log --oneline HEAD..upstream/master
 git fetch upstream
 # 2. 确保当前在 master 分支
 git checkout master
-# 3. 将本地 master 变基到主仓 master，保持提交历史线性 
-#    git merge 也可以？
-git rebase upstream/master
+# 3. 将本地 master 变基到主仓 master，保持提交历史线性 （不变基就用 git merge）
+git rebase -i upstream/master
 # 4. 将已同步的本地 master 推送到你的私仓
-git push origin master
+git push origin master --force-with-lease
 ```
 
 如果第 4 步报错（通常因为私仓 master 与本地历史不一致），使用 **强制推送**：
