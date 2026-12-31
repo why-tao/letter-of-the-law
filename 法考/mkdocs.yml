@@ -1,0 +1,82 @@
+site_name: 法考法律条文
+site_description: 法考核心法律条文在线查阅
+docs_dir: 法律条文
+site_dir: site
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: red
+      accent: red
+      toggle:
+        icon: material/weather-night
+        name: 切换深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: red
+      accent: red
+      toggle:
+        icon: material/weather-sunny
+        name: 切换浅色模式
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+
+nav:
+  - 首页: README.md
+  - 基础与宪法:
+      - 中华人民共和国宪法: 宪法及宪法修正案.md
+  - 民商法:
+      - 中华人民共和国民法典: 民法典.md
+      - 中华人民共和国公司法: 公司法.md
+      - 中华人民共和国企业破产法: 企业破产法.md
+      - 中华人民共和国证券法: 证券法.md
+      - 中华人民共和国票据法: 票据法.md
+      - 中华人民共和国保险法: 保险法.md
+      - 中华人民共和国消费者权益保护法: 消费者权益保护法.md
+  - 刑法:
+      - 中华人民共和国刑法: 刑法.md
+  - 诉讼与仲裁:
+      - 中华人民共和国刑事诉讼法: 刑事诉讼法.md
+      - 中华人民共和国民事诉讼法: 民事诉讼法.md
+      - 中华人民共和国行政诉讼法: 行政诉讼法.md
+      - 中华人民共和国仲裁法: 仲裁法.md
+  - 经济法:
+      - 中华人民共和国反垄断法: 反垄断法.md
+      - 中华人民共和国反不正当竞争法: 反不正当竞争法.md
+  - 行政法:
+      - 中华人民共和国行政许可法: 行政许可法.md
+      - 中华人民共和国行政处罚法: 行政处罚法.md
+      - 中华人民共和国行政强制法: 行政强制法.md
+      - 中华人民共和国行政复议法: 行政复议法.md
+      - 中华人民共和国国家赔偿法: 国家赔偿法.md
+  - 社会法:
+      - 中华人民共和国劳动法: 劳动法.md
+      - 中华人民共和国劳动合同法: 劳动合同法.md
+  - 职业规范:
+      - 中华人民共和国律师法: 律师法.md
+  - 部署指南: 部署指南.md
