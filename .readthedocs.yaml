@@ -10,4 +10,4 @@ python:
     - requirements: requirements-law-docs.txt
 
 mkdocs:
-  configuration: 法考/mkdocs.yml
+  configuration: mkdocs.yml

@@ -5,7 +5,8 @@ on:
     branches:
       - main
     paths:
-      - "法考/**"
+      - "法律条文/**"
+      - "mkdocs.yml"
       - "requirements-law-docs.txt"
       - ".github/workflows/**"
   workflow_dispatch:
@@ -40,12 +41,12 @@ jobs:
         run: pip install -r requirements-law-docs.txt
 
       - name: 构建文档
-        run: mkdocs build --config-file 法考/mkdocs.yml --strict
+        run: mkdocs build --config-file mkdocs.yml --strict
 
       - name: 上传 Pages 文件
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 法考/site
+          path: site
 
   deploy:
     environment:
